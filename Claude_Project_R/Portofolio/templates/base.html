@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irsyad Hakim - Data Scientist Portfolio</title>
+
+    <!-- Google Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (ikon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- AOS (animasi scroll) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <!-- Swiper (carousel) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_base.css') }}">
+
+    <!-- CSS per halaman (opsional) -->
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Loading Spinner — tampil sebentar saat halaman dimuat -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Tombol hamburger (mobile) -->
+    <button class="hamburger" id="hamburger" aria-label="Buka menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Overlay gelap di balik sidebar mobile -->
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- ======== Sidebar Navigasi ======== -->
+    <nav class="nav-sidebar" id="navSidebar">
+
+        <!-- Logo / identitas singkat -->
+        <div class="nav-logo">
+            <span class="nav-logo-text">IH</span>
+            <span class="nav-logo-name">Irsyad Hakim</span>
+        </div>
+
+        <!-- Daftar halaman -->
+        <ul class="nav-links">
+            <li>
+                <a href="{{ url_for('home') }}"
+                   class="nav-link {% if active_page == 'home' %}active{% endif %}">
+                    <i class="fas fa-home"></i>
+                    <span data-i18n="nav_home">Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('skills') }}"
+                   class="nav-link {% if active_page == 'skills' %}active{% endif %}">
+                    <i class="fas fa-code"></i>
+                    <span data-i18n="nav_skills">Skills</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('projects_page') }}"
+                   class="nav-link {% if active_page == 'projects' %}active{% endif %}">
+                    <i class="fas fa-folder-open"></i>
+                    <span data-i18n="nav_projects">Projects</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('certifications_page') }}"
+                   class="nav-link {% if active_page == 'certifications' %}active{% endif %}">
+                    <i class="fas fa-certificate"></i>
+                    <span data-i18n="nav_certs">Certifications</span>
+                </a>
+            </li>
+        </ul>
+
+        <!-- Kontrol: dark mode + bahasa -->
+        <div class="nav-controls">
+            <button class="toggle-btn" id="darkModeToggle" title="Ganti tema gelap/terang">
+                <i class="fas fa-moon" id="darkModeIcon"></i>
+            </button>
+            <button class="toggle-btn lang-btn" id="langToggle" title="Ganti bahasa">
+                <span id="langLabel">ID</span>
+            </button>
+        </div>
+
+    </nav>
+    <!-- ======== Akhir Sidebar ======== -->
+
+    <!-- Konten tiap halaman diisi di sini -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ======== Footer ======== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-social">
+                <a href="https://www.linkedin.com/in/irsyad-hakim-aa1968322"
+                   target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="https://github.com/irsyadhakimfs-dotdata"
+                   target="_blank" rel="noopener" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="mailto:irsyadhakimfs@gmail.com" aria-label="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+            <p class="footer-copy">© {{ current_year }} Irsyad Hakim Fith Sach. All rights reserved.</p>
+            <p class="footer-tagline">Made in Koskosan</p>
+        </div>
+    </footer>
+    <!-- ======== Akhir Footer ======== -->
+
+    <!-- AOS (animasi scroll) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <!-- GSAP (animasi hero) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- Particles.js (background hero home) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+
+    <!-- Typed.js (animasi ketik tagline) -->
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+    <!-- Swiper.js (carousel projects) -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Script utama (dark mode, bahasa, hamburger) -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <!-- Script tambahan per halaman (opsional) -->
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

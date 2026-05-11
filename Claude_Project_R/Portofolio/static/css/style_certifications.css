@@ -1,0 +1,198 @@
+/* ============================================================
+   style_certifications.css — Halaman Certifications
+   ============================================================ */
+
+/* ---- Header halaman ---- */
+.certs-header {
+    background: linear-gradient(
+        135deg,
+        var(--color-bg-dark) 0%,
+        var(--color-primary) 100%
+    );
+    padding: 60px 0 0;
+    text-align: center;
+}
+
+.certs-header .section-subtitle {
+    margin-bottom: 0;
+}
+
+/* ---- Grid sertifikasi ---- */
+.certs-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(680px, 1fr));
+    gap: 40px;
+}
+
+/* ============================================================
+   Cert Card — layout horizontal (gambar kiri, detail kanan)
+   ============================================================ */
+.cert-card {
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+    min-height: 340px;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.cert-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(103, 192, 144, 0.18);
+}
+
+/* ---- Kolom gambar sertifikat ---- */
+.cert-img-wrapper {
+    flex: 0 0 45%;
+    background-color: #0f1e30;       /* latar gelap supaya sertif terlihat */
+    border-right: 1px solid rgba(103, 192, 144, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+}
+
+.cert-img {                          /* <----- object-fit contain wajib per spec */
+    width: 100%;
+    height: 100%;
+    object-fit: contain;             /* gambar penuh tidak terpotong */
+    object-position: center;
+    max-height: 320px;
+    transition: transform 0.4s ease;
+}
+
+.cert-card:hover .cert-img {
+    transform: scale(1.03);
+}
+
+/* ---- Kolom detail ---- */
+.cert-body {
+    flex: 1;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Baris ikon + nama sertifikat */
+.cert-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.cert-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(103, 192, 144, 0.12);
+    border: 1px solid rgba(103, 192, 144, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent);
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.cert-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-text-light);
+    line-height: 1.35;
+}
+
+/* ---- Metadata (issuer, tanggal, credential ID) ---- */
+.cert-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cert-meta-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.cert-meta-row dt {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.cert-meta-row dt i {
+    font-size: 11px;
+    width: 12px;
+}
+
+.cert-meta-row dd {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    padding-left: 19px;  /* indent sejajar teks dt */
+}
+
+/* Credential ID pakai font monospace agar mudah dibaca */
+.cert-credential-id {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    color: var(--color-highlight);
+    letter-spacing: 0.5px;
+}
+
+/* ---- Tombol verifikasi ---- */
+.cert-verify-btn {
+    align-self: flex-start;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* ============================================================
+   Responsive — Mobile (max-width: 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+    .certs-container {
+        grid-template-columns: 1fr;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    /* Stack vertikal: gambar atas, detail bawah */
+    .cert-card {
+        flex-direction: column;
+        min-height: unset;
+    }
+
+    .cert-img-wrapper {
+        flex: unset;
+        border-right: none;
+        border-bottom: 1px solid rgba(103, 192, 144, 0.12);
+        padding: 24px;
+        max-height: 260px;
+    }
+
+    .cert-img {
+        max-height: 220px;
+    }
+
+    .cert-body {
+        padding: 24px 20px;
+    }
+
+    .cert-name {
+        font-size: 17px;
+    }
+
+    .cert-verify-btn {
+        align-self: stretch;
+        justify-content: center;
+    }
+}

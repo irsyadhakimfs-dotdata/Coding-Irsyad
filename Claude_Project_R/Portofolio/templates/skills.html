@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style_skills.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="skills-page">
+
+    <!-- Header halaman -->
+    <div class="skills-header">
+        <div class="section-container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span data-i18n="skills_title">Skills</span>
+            </h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="80"
+               data-i18n="skills_sub">Teknologi dan alat yang saya kuasai</p>
+        </div>
+    </div>
+
+    <!-- ========================================================
+         Zigzag: tiap .skill-row bergantian kiri-kanan
+         Ganjil  → gambar kiri,  teks kanan
+         Genap   → teks kiri,   gambar kanan  (via CSS nth-child)
+         ======================================================== -->
+    <div class="skills-list">
+
+        <!-- ---- Kategori 1: Programming Languages (gambar kiri) ---- -->
+        <div class="skill-row" data-aos="fade-up">
+
+            <div class="skill-visual">
+                <img
+                    src="https://placehold.co/400x300/124170/AAFFC7?text=Python+Project"
+                    alt="Python Project"
+                    class="skill-img"
+                >                                          <!-- <----- placeholder python project -->
+            </div>
+
+            <div class="skill-info">
+                <div class="skill-cat-icon python-icon">
+                    <i class="fab fa-python"></i>
+                </div>
+                <h3 class="skill-cat-title" data-i18n="cat_lang">Bahasa Pemrograman</h3>
+
+                <div class="skill-chips">
+                    <span class="skill-chip">
+                        <i class="fab fa-python"></i> Python
+                    </span>
+                </div>
+
+                <p class="skill-desc">
+                    Bahasa utama yang saya gunakan untuk analisis data,
+                    machine learning, dan otomatisasi tugas data science.
+                </p>
+
+                <a href="#" class="btn btn-outline skill-link">
+                    <i class="fas fa-external-link-alt"></i>
+                    <span data-i18n="proj_demo">Demo</span>
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- ---- Kategori 2: Data Science & Analytics (gambar kanan) ---- -->
+        <div class="skill-row" data-aos="fade-up">
+
+            <div class="skill-visual">
+                <img
+                    src="https://placehold.co/400x300/215B63/AAFFC7?text=Pandas+Project"
+                    alt="Pandas Project"
+                    class="skill-img"
+                >                                          <!-- <----- placeholder pandas project -->
+            </div>
+
+            <div class="skill-info">
+                <div class="skill-cat-icon ds-icon">
+                    <span class="emoji-icon">🐼</span>
+                </div>
+                <h3 class="skill-cat-title" data-i18n="cat_ds">Data Science &amp; Analytics</h3>
+
+                <div class="skill-chips">
+                    <span class="skill-chip">🐼 Pandas</span>
+                    <span class="skill-chip">
+                        <i class="fas fa-chart-line"></i> Matplotlib
+                    </span>
+                    <span class="skill-chip">
+                        <i class="fas fa-brain"></i> Scikit-learn
+                    </span>
+                </div>
+
+                <p class="skill-desc">
+                    Ekosistem Python untuk manipulasi data, visualisasi,
+                    dan pemodelan machine learning berbasis statistik.
+                </p>
+
+                <a href="#" class="btn btn-outline skill-link">
+                    <i class="fas fa-external-link-alt"></i>
+                    <span data-i18n="proj_demo">Demo</span>
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- ---- Kategori 3: Databases (gambar kiri) ---- -->
+        <div class="skill-row" data-aos="fade-up">
+
+            <div class="skill-visual">
+                <img
+                    src="https://placehold.co/400x300/67C090/124170?text=Database+Project"
+                    alt="Database Project"
+                    class="skill-img"
+                >                                          <!-- <----- placeholder database project -->
+            </div>
+
+            <div class="skill-info">
+                <div class="skill-cat-icon db-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3 class="skill-cat-title" data-i18n="cat_db">Databases</h3>
+
+                <div class="skill-chips">
+                    <span class="skill-chip">
+                        <i class="fas fa-database"></i> MySQL
+                    </span>
+                    <span class="skill-chip">
+                        <i class="fas fa-leaf"></i> MongoDB
+                    </span>
+                </div>
+
+                <p class="skill-desc">
+                    Pengalaman menyimpan, mengelola, dan mengquery data
+                    dengan database relasional maupun NoSQL.
+                </p>
+
+                <a href="#" class="btn btn-outline skill-link">
+                    <i class="fas fa-external-link-alt"></i>
+                    <span data-i18n="proj_demo">Demo</span>
+                </a>
+            </div>
+
+        </div>
+
+    </div><!-- akhir .skills-list -->
+
+</div><!-- akhir .skills-page -->
+
+{% endblock %}

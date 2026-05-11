@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style_projects.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="projects-page">
+
+    <!-- Header halaman -->
+    <div class="projects-header">
+        <div class="section-container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span data-i18n="projects_title">Proyek</span>
+            </h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="80"
+               data-i18n="projects_sub">Karya dan eksperimen data saya</p>
+        </div>
+    </div>
+
+    <!-- ====================================================
+         Swiper Carousel
+         Data project di-loop dari app.py (tidak hardcode di sini)
+         ==================================================== -->
+    <div class="projects-carousel-wrapper" data-aos="fade-up" data-aos-delay="120">
+
+        <div class="swiper projects-swiper">
+            <div class="swiper-wrapper">
+
+                {% for project in projects %}
+                <div class="swiper-slide">
+                    <div class="project-card card">
+
+                        <!-- Gambar proyek -->
+                        <div class="project-img-wrapper">
+                            <img
+                                src="{{ project.image }}"
+                                alt="{{ project.name }}"
+                                class="project-img"
+                            >                              <!-- <----- project image (dari app.py) -->
+                            <!-- Badge status di atas gambar -->
+                            <span class="project-status-badge status-{{ project.status | lower | replace(' ', '-') }}">
+                                {{ project.status }}
+                            </span>
+                        </div>
+
+                        <!-- Konten kartu -->
+                        <div class="project-body">
+                            <h3 class="project-name">{{ project.name }}</h3>
+                            <p class="project-desc">{{ project.description }}</p>
+
+                            <!-- Chip teknologi -->
+                            <div class="project-tech-chips">
+                                {% for tech in project.technologies %}
+                                <span class="badge">{{ tech }}</span>
+                                {% endfor %}
+                            </div>
+
+                            <!-- Tombol aksi -->
+                            <div class="project-actions">
+                                <a href="{{ project.demo_link }}"
+                                   class="btn btn-primary project-btn"
+                                   target="_blank" rel="noopener">
+                                    <i class="fas fa-play"></i>
+                                    <span data-i18n="proj_demo">Demo</span>
+                                </a>
+                                <a href="{{ project.github_link }}"
+                                   class="btn btn-outline project-btn"
+                                   target="_blank" rel="noopener">
+                                    <i class="fab fa-github"></i>
+                                    <span data-i18n="proj_github">GitHub</span>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div><!-- akhir .swiper-wrapper -->
+
+            <!-- Navigasi panah -->
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+
+            <!-- Titik pagination -->
+            <div class="swiper-pagination"></div>
+        </div>
+
+    </div><!-- akhir .projects-carousel-wrapper -->
+
+    <!-- Jumlah total proyek -->
+    <p class="projects-count" data-aos="fade-up">
+        {{ projects | length }} proyek &mdash; lebih banyak segera hadir
+    </p>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+/* ---- Inisialisasi Swiper carousel projects ---- */
+window.addEventListener("load", function () {
+    if (typeof Swiper === "undefined") return;
+
+    new Swiper(".projects-swiper", {
+        /* Tampilkan 1 slide + sedikit peek ke slide berikutnya */
+        slidesPerView: 1,
+        spaceBetween: 32,
+        centeredSlides: true,
+        loop: true,
+
+        /* Navigasi panah */
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev"
+        },
+
+        /* Titik pagination */
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true
+        },
+
+        /* Keyboard & mouse drag */
+        keyboard: { enabled: true },
+        grabCursor: true,
+
+        /* Responsive: tampilkan 1.2 slide di layar besar */
+        breakpoints: {
+            768: {
+                slidesPerView: 1.25,
+                spaceBetween: 40
+            },
+            1024: {
+                slidesPerView: 1.4,
+                spaceBetween: 48
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style_home.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ======================================================
+     SECTION 1 — Hero (full viewport)
+     ====================================================== -->
+<section class="hero" id="hero">
+
+    <!-- Background Particles.js -->  <!-- <----- particles background -->
+    <div id="particles-js"></div>
+
+    <!-- Overlay gradien supaya teks terbaca -->
+    <div class="hero-overlay"></div>
+
+    <!-- Konten hero -->
+    <div class="hero-content">
+
+        <!-- Kiri: foto profil -->
+        <div class="hero-left">
+            <div class="pfp-wrapper">
+                <!-- <----- pfp -->
+                <img
+                    src="{{ url_for('static', filename='images/pfp.jpg') }}"
+                    alt="Foto Irsyad Hakim"
+                    class="hero-pfp"
+                >
+            </div>
+        </div>
+
+        <!-- Kanan: teks & tombol -->
+        <div class="hero-right">
+            <p class="hero-greeting">Halo, saya</p>
+            <h1 class="hero-name">Irsyad Hakim<br>Fith Sach</h1>
+
+            <!-- Animasi ketik Typed.js -->
+            <div class="hero-typed-wrapper">
+                <span class="typed-prefix">"</span>
+                <span id="typed-text"></span>
+                <span class="typed-prefix">"</span>
+            </div>
+
+            <p class="hero-sub" data-i18n="hero_sub">
+                Data Science Student @ Universitas Brawijaya
+            </p>
+
+            <a href="#about" class="btn btn-primary hero-cta">
+                <span data-i18n="hero_cta">Jelajahi Karya</span>
+                <i class="fas fa-arrow-down"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ======================================================
+     SECTION 2 — About Me
+     ====================================================== -->
+<section class="about-section" id="about">
+    <div class="section-container">
+
+        <div class="about-card card" data-aos="fade-up">
+
+            <h2 class="section-title" data-aos="fade-up">
+                <span data-i18n="about_title">Tentang Saya</span>
+            </h2>
+
+            <p class="about-bio" data-aos="fade-up" data-aos-delay="100" data-i18n="about_body">
+                Saya adalah mahasiswa Sains Data semester 3 yang sedang menekuni pembelajaran
+                di universitas dalam bidang analisis data dan machine learning. Memiliki pengalaman
+                dalam Python, data visualization, dan statistical analysis. Suka belajar teknologi
+                baru seperti AI serta menyelesaikan masalah kompleks dengan pendekatan data-driven.
+            </p>
+
+            <!-- Timeline Pendidikan -->
+            <div class="timeline-block" data-aos="fade-up" data-aos-delay="150">
+                <h3 class="about-sub-title">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span data-i18n="edu_title">Pendidikan</span>
+                </h3>
+                <div class="timeline">
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>Universitas Brawijaya</h4>
+                            <p class="timeline-period">2024 – Sekarang</p>
+                            <small>Sains Data</small>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>SMA Ibnu Hajar Boarding School</h4>
+                            <p class="timeline-period">2021 – 2024</p>
+                            <small>IPA</small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Hobi -->
+            <div class="hobbies-block" data-aos="fade-up" data-aos-delay="200">
+                <h3 class="about-sub-title">
+                    <i class="fas fa-heart"></i>
+                    <span data-i18n="hobby_title">Hobi</span>
+                </h3>
+                <div class="hobbies-list">
+                    <div class="hobby-item">
+                        <i class="fas fa-dumbbell"></i>
+                        <span data-i18n="hobby_sport">Olahraga</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ======================================================
+     SECTION 3 — Quick Stats
+     ====================================================== -->
+<section class="stats-section">
+    <div class="section-container">
+
+        <h2 class="section-title text-center" data-aos="fade-up">
+            Quick <span>Stats</span>
+        </h2>
+
+        <div class="stats-grid">
+
+            <div class="stat-card card" data-aos="fade-up" data-aos-delay="0">
+                <span class="stat-number">5+</span>
+                <span class="stat-label" data-i18n="stat_cases">Study Cases Selesai</span>
+            </div>
+
+            <div class="stat-card card" data-aos="fade-up" data-aos-delay="80">
+                <span class="stat-number">2+</span>
+                <span class="stat-label" data-i18n="stat_years">Tahun Belajar Data Science</span>
+            </div>
+
+            <div class="stat-card card" data-aos="fade-up" data-aos-delay="160">
+                <span class="stat-number">1</span>
+                <span class="stat-label" data-i18n="stat_cert">Sertifikasi Internasional</span>
+            </div>
+
+            <div class="stat-card card" data-aos="fade-up" data-aos-delay="240">
+                <span class="stat-number">4+</span>
+                <span class="stat-label" data-i18n="stat_skills">Core Skills Dikuasai</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ======================================================
+     SECTION 4 — Call to Action
+     ====================================================== -->
+<section class="cta-section">
+    <div class="cta-inner" data-aos="zoom-in">
+        <h2 data-i18n="cta_title">Siap Berkolaborasi</h2>
+        <p data-i18n="cta_body">Mari berkolaborasi dalam proyek data science</p>
+        <a href="https://wa.me/6285156868529"
+           target="_blank"
+           rel="noopener"
+           class="btn btn-primary">
+            <i class="fab fa-whatsapp"></i>
+            <span data-i18n="cta_btn">Hubungi Saya</span>
+        </a>
+    </div>
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+/* Tunggu semua resource (CDN) selesai dimuat sebelum inisialisasi */
+window.addEventListener("load", function () {
+
+    /* ---- Particles.js di hero ---- */
+    if (typeof particlesJS !== "undefined") {
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 55, density: { enable: true, value_area: 800 } },
+                color:  { value: "#67C090" },
+                shape:  { type: "circle" },
+                opacity: { value: 0.35, random: true },
+                size:   { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 140,
+                    color: "#67C090",
+                    opacity: 0.18,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 1.8,
+                    direction: "none",
+                    random: true,
+                    out_mode: "out"
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "grab" },
+                    onclick: { enable: true, mode: "push" }
+                },
+                modes: {
+                    grab: { distance: 160, line_linked: { opacity: 0.5 } },
+                    push: { particles_nb: 3 }
+                }
+            },
+            retina_detect: true
+        });
+    }
+
+    /* ---- Typed.js — tagline animasi ketik ---- */
+    var typedEl = document.getElementById("typed-text");
+    if (typedEl && typeof Typed !== "undefined") {
+        new Typed("#typed-text", {
+            strings: ["Study till diminishing returns"],
+            typeSpeed: 65,
+            backSpeed: 35,
+            backDelay: 3500,
+            startDelay: 300,
+            loop: true,
+            cursorChar: "|"
+        });
+    } else if (typedEl) {
+        /* Fallback jika Typed.js gagal load dari CDN */
+        typedEl.textContent = "Study till diminishing returns";
+    }
+
+    /* ---- GSAP — animasi masuk hero ---- */
+    if (typeof gsap !== "undefined") {
+        gsap.from(".hero-left",          { opacity: 0, y: 60, duration: 1,   delay: 0.2,  ease: "power3.out" });
+        gsap.from(".hero-greeting",      { opacity: 0, y: 30, duration: 0.8, delay: 0.4,  ease: "power3.out" });
+        gsap.from(".hero-name",          { opacity: 0, y: 30, duration: 0.8, delay: 0.55, ease: "power3.out" });
+        gsap.from(".hero-typed-wrapper", { opacity: 0, y: 20, duration: 0.7, delay: 0.75, ease: "power3.out" });
+        gsap.from(".hero-sub",           { opacity: 0, y: 20, duration: 0.7, delay: 0.9,  ease: "power3.out" });
+        gsap.from(".hero-cta",           { opacity: 0, y: 20, duration: 0.7, delay: 1.05, ease: "power3.out" });
+    }
+
+});
+</script>
+{% endblock %}

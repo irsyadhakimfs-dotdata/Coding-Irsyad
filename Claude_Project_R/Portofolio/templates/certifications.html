@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style_certifications.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="certs-page">
+
+    <!-- Header halaman -->
+    <div class="certs-header">
+        <div class="section-container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span data-i18n="certs_title">Sertifikasi</span>
+            </h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="80"
+               data-i18n="certs_sub">Pencapaian dan pengakuan profesional</p>
+        </div>
+    </div>
+
+    <!-- ====================================================
+         Grid sertifikasi — data di-loop dari app.py
+         ==================================================== -->
+    <div class="certs-container section-container">
+
+        {% for cert in certifications %}
+        <div class="cert-card card" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 100 }}">
+
+            <!-- Gambar sertifikat -->
+            <div class="cert-img-wrapper">
+                {% if cert.image.startswith('http') %}
+                    <!-- Gambar eksternal (URL) -->
+                    <img
+                        src="{{ cert.image }}"
+                        alt="Sertifikat {{ cert.name }}"
+                        class="cert-img"
+                    >
+                {% else %}
+                    <!-- Gambar lokal dari static/ -->   <!-- <----- sertif -->
+                    <img
+                        src="{{ url_for('static', filename=cert.image) }}"
+                        alt="Sertifikat {{ cert.name }}"
+                        class="cert-img"
+                    >
+                {% endif %}
+            </div>
+
+            <!-- Detail sertifikasi -->
+            <div class="cert-body">
+
+                <!-- Ikon & nama sertifikat -->
+                <div class="cert-title-row">
+                    <div class="cert-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 class="cert-name">{{ cert.name }}</h3>
+                </div>
+
+                <!-- Informasi penerbit, tanggal, credential ID -->
+                <dl class="cert-meta">
+
+                    <div class="cert-meta-row">
+                        <dt>
+                            <i class="fas fa-building"></i>
+                            <span data-i18n="cert_issued">Diterbitkan oleh</span>
+                        </dt>
+                        <dd>{{ cert.issuer }}</dd>
+                    </div>
+
+                    <div class="cert-meta-row">
+                        <dt>
+                            <i class="fas fa-calendar-alt"></i>
+                            <span data-i18n="cert_date">Tanggal</span>
+                        </dt>
+                        <dd>{{ cert.date }}</dd>
+                    </div>
+
+                    <div class="cert-meta-row">
+                        <dt>
+                            <i class="fas fa-fingerprint"></i>
+                            <span data-i18n="cert_id">Credential ID</span>
+                        </dt>
+                        <dd class="cert-credential-id">{{ cert.credential_id }}</dd>
+                    </div>
+
+                </dl>
+
+                <!-- Tombol verifikasi -->
+                <a href="{{ cert.verify_link }}"
+                   target="_blank"
+                   rel="noopener"
+                   class="btn btn-primary cert-verify-btn">
+                    <i class="fas fa-shield-alt"></i>
+                    <span data-i18n="cert_verify">Verifikasi</span>
+                </a>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div><!-- akhir .certs-container -->
+
+</div>
+
+{% endblock %}

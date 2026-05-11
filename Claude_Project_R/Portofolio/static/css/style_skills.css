@@ -1,0 +1,188 @@
+/* ============================================================
+   style_skills.css — Halaman Skills (zigzag layout)
+   ============================================================ */
+
+/* ---- Header halaman ---- */
+.skills-header {
+    background: linear-gradient(
+        135deg,
+        var(--color-bg-dark) 0%,
+        var(--color-primary) 100%
+    );
+    padding: 60px 0 0;
+    text-align: center;
+}
+
+.skills-header .section-subtitle {
+    margin-bottom: 0;
+}
+
+/* ---- Container seluruh list skill ---- */
+.skills-list {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 72px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+/* ============================================================
+   Zigzag Row
+   Baris ganjil  (1, 3, …): gambar kiri  — teks kanan
+   Baris genap   (2, 4, …): teks kiri    — gambar kanan
+   ============================================================ */
+.skill-row {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+}
+
+/* Baris genap: balikkan urutan kolom */
+.skill-row:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+/* ---- Kolom gambar ---- */
+.skill-visual {
+    flex: 1;
+    min-width: 0;
+}
+
+.skill-img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(103, 192, 144, 0.15);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    display: block;
+}
+
+.skill-img:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 16px 48px rgba(103, 192, 144, 0.2);
+}
+
+/* ---- Kolom info ---- */
+.skill-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Ikon kategori — lingkaran berwarna */
+.skill-cat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.python-icon {
+    background: rgba(55, 118, 171, 0.2);
+    color: #4B9CD3;
+    border: 1px solid rgba(75, 156, 211, 0.3);
+}
+
+.ds-icon {
+    background: rgba(103, 192, 144, 0.15);
+    color: var(--color-accent);
+    border: 1px solid rgba(103, 192, 144, 0.3);
+}
+
+.db-icon {
+    background: rgba(255, 165, 0, 0.12);
+    color: #F0A040;
+    border: 1px solid rgba(240, 160, 64, 0.3);
+}
+
+.emoji-icon {
+    font-size: 30px;
+    line-height: 1;
+}
+
+/* Judul kategori */
+.skill-cat-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--color-text-light);
+    line-height: 1.2;
+}
+
+/* Deskripsi singkat */
+.skill-desc {
+    font-size: 15px;
+    color: var(--color-text-muted);
+    line-height: 1.75;
+}
+
+/* ---- Chip skill ---- */
+.skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(103, 192, 144, 0.1);
+    color: var(--color-accent);
+    border: 1px solid rgba(103, 192, 144, 0.25);
+    border-radius: 24px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: var(--font-main);
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.skill-chip:hover {
+    background: rgba(103, 192, 144, 0.22);
+    border-color: var(--color-accent);
+    color: var(--color-highlight);
+}
+
+/* Tombol link project */
+.skill-link {
+    align-self: flex-start;
+    font-size: 14px;
+}
+
+/* ---- Garis pemisah antar baris (dekoratif) ---- */
+.skill-row + .skill-row {
+    padding-top: 0;
+    position: relative;
+}
+
+/* ============================================================
+   Responsive — Mobile (max-width: 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+    .skills-list {
+        padding: 48px 20px;
+        gap: 56px;
+    }
+
+    /* Semua baris jadi vertikal: gambar atas, teks bawah */
+    .skill-row,
+    .skill-row:nth-child(even) {
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .skill-cat-title {
+        font-size: 22px;
+    }
+
+    .skill-link {
+        align-self: stretch;
+        justify-content: center;
+    }
+}
