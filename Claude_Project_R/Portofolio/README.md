@@ -162,4 +162,4 @@ Semua warna didefinisikan di satu tempat: **`static/css/style_base.css`** bagian
 | Email | irsyadhakimfs@gmail.com |
 | LinkedIn | [irsyad-hakim-aa1968322](https://www.linkedin.com/in/irsyad-hakim-aa1968322) |
 | GitHub | [irsyadhakimfs-dotdata](https://github.com/irsyadhakimfs-dotdata) |
-| WhatsApp | [+62 851-5686-8529](https://wa.me/6285156868529) |
+| WhatsApp | [+](https://wa.me/) |
